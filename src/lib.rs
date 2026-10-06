@@ -91,7 +91,7 @@ impl AccelSensor {
     }
 
     /// Compute orientation and tilt based on previous values (ports the script's logic).
-    pub fn compute(&self, prev_orientation: Orientation, prev_tilt: Tilt) -> Result<(Orientation, Tilt), io::Error> {
+    pub fn compute(&self, prev_orientation: Orientation, _prev_tilt: Tilt) -> Result<(Orientation, Tilt), io::Error> {
         let (ax, ay, az) = self.read_raw()?;
         let scale = self.read_scale();
 
